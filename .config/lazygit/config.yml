@@ -2,3 +2,15 @@ services:
   "ghes.idomsoft.hu": "github:ghes.idomsoft.hu"
 git:
   overrideGpg: true
+gui:
+  nerdFontsVersion: "3"
+  theme:
+    activeBorderColor: ["#ff966c", "bold"]
+    inactiveBorderColor: ["#589ed7"]
+    searchingActiveBorderColor: ["#ff966c", "bold"]
+    selectedLineBgColor: ["#2d3f76"]
+    defaultFgColor: ["#c8d3f5"]
+    optionsTextColor: ["#82aaff"]
+    unstagedChangesColor: ["#c53b53"]
+    cherryPickedCommitBgColor: ["#c099ff"]
+    cherryPickedCommitFgColor: ["#82aaff"]
