@@ -4,8 +4,16 @@
 -- Add any additional autocmds here
 -- with `vim.aei.nvim_create_autocmd`
 --
--- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
--- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
+-- Replace LazyVim's wrap and spell autocmd in its existing group.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("lazyvim_wrap_spell", { clear = true }),
+  pattern = { "text", "plaintex", "typst", "gitcommit", "markdown" },
+  desc = "Enable wrapping and disable spell check for prose filetypes",
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.spell = false
+  end,
+})
 
 -- Angular component and service navigation
 local function get_angular_file_base_and_type(file_path)
