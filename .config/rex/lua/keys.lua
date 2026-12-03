@@ -11,9 +11,9 @@ for i = 1, 9 do
 end
 
 -- Workspaces
-rex.bind("ctrl+a>f", "sesh_picker")
--- rex.bind("ctrl+a>space", "sesh_picker")
-rex.bind("ctrl+a>space", "session.switch")
+-- rex.bind("ctrl+a>f", "sesh_picker")
+rex.bind("ctrl+a>space", "sesh_picker")
+-- rex.bind("ctrl+a>space", "session.switch")
 rex.bind("ctrl+a>enter", "sesh_last")
 rex.bind("ctrl+a>shift+d", "session.close")
 rex.bind("ctrl+a>shift+n", "session.new")
