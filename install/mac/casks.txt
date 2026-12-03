@@ -11,6 +11,7 @@ insomnia
 karabiner-elements
 keycastr
 obsidian
+rex-app
 signal
 temurin@17
 vacuum
