@@ -1,3 +1,16 @@
+local function pane_cwd(block_id)
+  local process = assert(rex.block.call("com.superlogical.terminal", "process", { block_id = block_id }))
+  if process.foreground and process.foreground.cwd then
+    return process.foreground.cwd
+  end
+  for _, ancestor in ipairs(process.ancestors or {}) do
+    if ancestor.cwd then
+      return ancestor.cwd
+    end
+  end
+  return process.home
+end
+
 rex.action({
   name = "new_indexed_tab",
   title = "New Numbered Tab",
@@ -14,26 +27,11 @@ rex.action({
       end
     end
 
-    local cwd
-    if block_id then
-      local process = assert(rex.block.call("com.superlogical.terminal", "process", { block_id = block_id }))
-      cwd = process.foreground and process.foreground.cwd
-      if not cwd then
-        for _, ancestor in ipairs(process.ancestors or {}) do
-          if ancestor.cwd then
-            cwd = ancestor.cwd
-            break
-          end
-        end
-      end
-      cwd = cwd or process.home
-    end
-
     local window = assert(rex.session.new_window({
       window_label = tostring(#windows + 1),
       layout = rex.layout.block({
         flavor = "com.superlogical.terminal.shell",
-        options = { cwd = cwd },
+        options = { cwd = block_id and pane_cwd(block_id) },
       }),
     }))
 

@@ -1,0 +1,4 @@
+multiplexer = "rex"
+
+[rex]
+all_hosts = true
