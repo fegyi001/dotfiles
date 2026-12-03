@@ -43,6 +43,7 @@ dav1d
 devcontainer
 diff-so-fancy
 docker
+dwarfutils
 eza
 fastfetch
 fd
@@ -91,7 +92,6 @@ htop
 hwloc
 icu4c@76
 icu4c@77
-icu4c@78
 icu4c@79
 imagemagick
 imath
@@ -120,6 +120,7 @@ libdatrie
 libde265
 libdeflate
 libdicom
+libev
 libevent
 libexif
 libffcall
@@ -251,12 +252,14 @@ rav1e
 readline
 reattach-to-user-namespace
 ripgrep
+rpds-py
 rubberband
 ruby
 s2n
 screenresolution
 sdl2-compat
 sdl3
+semgrep
 sesh
 sevenzip
 shared-mime-info
