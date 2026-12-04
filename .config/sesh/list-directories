@@ -1,0 +1,66 @@
+#!/usr/bin/env lua
+
+local script_dir = arg[0]:match("^(.*[/])") or ""
+local folders = dofile(script_dir .. "favorites.lua")
+local home = assert(os.getenv("HOME"), "HOME is not set")
+local seen = {}
+local ignored_names = {}
+local fd_excludes = {}
+
+local function shell_quote(value)
+  return "'" .. value:gsub("'", "'\\''") .. "'"
+end
+
+for _, name in ipairs(folders.ignore or {}) do
+  ignored_names[name] = true
+  -- fd uses gitignore patterns; escape metacharacters to match the name literally.
+  local pattern = name:gsub("([\\%*%?%[%]#! ])", "\\%1")
+  fd_excludes[#fd_excludes + 1] = " --exclude " .. shell_quote(pattern .. "/")
+end
+
+local function is_ignored(path)
+  for name in path:gmatch("[^/]+") do
+    if ignored_names[name] then
+      return true
+    end
+  end
+  return false
+end
+
+local function emit(path, line)
+  if path and not seen[path] and not is_ignored(path) then
+    seen[path] = true
+    print(line)
+  end
+end
+
+local function read_lines(command, handle_line)
+  local pipe = assert(io.popen(command, "r"))
+  for line in pipe:lines() do
+    handle_line(line)
+  end
+  assert(pipe:close(), "Command failed: " .. command)
+end
+
+-- Keep the original zoxide lines, including scores, ahead of scanned folders.
+read_lines("zoxide query --list --score", function(line)
+  emit(line:match("^%s*%S+%s+(.+)$"), line)
+end)
+
+for _, folder in ipairs(folders) do
+  local root, depth = folder.path, folder.depth
+  assert(type(root) == "string" and root ~= "", "favorites.lua: path must be a non-empty string")
+  assert(type(depth) == "number" and depth >= 1 and depth % 1 == 0, "favorites.lua: invalid depth for " .. root)
+  if root == "~" or root:sub(1, 2) == "~/" then
+    root = home .. root:sub(2)
+  end
+
+  if not is_ignored(root) then
+    local quoted_root = shell_quote(root)
+    local command = ("if [ -d %s ]; then fd --type d --max-depth %d --absolute-path --format '{}'" ..
+      "%s -- . %s; fi"):format(quoted_root, depth, table.concat(fd_excludes), quoted_root)
+    read_lines(command, function(path)
+      emit(path, path)
+    end)
+  end
+end

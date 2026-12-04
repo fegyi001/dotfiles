@@ -2,3 +2,9 @@ multiplexer = "rex"
 
 [rex]
 all_hosts = true
+
+[frecency]
+list_command = "~/.config/sesh/list-directories"
+
+[tui]
+group_separator = true
