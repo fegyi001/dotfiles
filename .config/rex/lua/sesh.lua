@@ -26,13 +26,23 @@ rex.action({
   run = function(ctx)
     local layer, err = rex.session.new_layer({
       session_id = ctx.session_id,
-      bounds = { 0.11, 0.18, 0.78, 0.64 },
+      bounds = { 0.20, 0.18, 0.60, 0.64 },
       focus = true,
       layout = rex.layout.block({
         flavor = "com.superlogical.terminal.shell",
         options = {
           shell = "none",
-          command = { sesh, "picker", "--icons", "--preview", "--prompt", "Sessions › ", "--placeholder", "Type to filter" },
+          command = {
+            sesh,
+            "picker",
+            "--icons",
+            "--preview",
+            "--hide-duplicates",
+            "--prompt",
+            "Sessions › ",
+            "--placeholder",
+            "Type to filter",
+          },
           path_prepend = { rex_dir, homebrew_bin },
           exit = { on_completion = true },
         },

@@ -8,3 +8,7 @@ list_command = "~/.config/sesh/list-directories"
 
 [tui]
 group_separator = true
+
+[icons]
+rex = { icon = "", color = "bright-yellow" }
+zoxide = { icon = "", color = "cyan" }
