@@ -1,7 +1,7 @@
 multiplexer = "rex"
 
-[rex]
-all_hosts = true
+# [rex]
+# all_hosts = true
 
 [frecency]
 list_command = "~/.config/sesh/list-directories"
@@ -10,5 +10,5 @@ list_command = "~/.config/sesh/list-directories"
 group_separator = true
 
 [icons]
-rex = { icon = "", color = "bright-yellow" }
-zoxide = { icon = "", color = "cyan" }
+rex = { icon = "", color = "green" }
+zoxide = { icon = "", color = "gray" }
