@@ -1,8 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5",
-  "autoupdate": true,
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "update": "auto",
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
   "mcp": {
     "servers": {
       "obsidian": {
