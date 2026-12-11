@@ -2,5 +2,16 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-5",
   "autoupdate": true,
-  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"]
+  "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"],
+  "mcp": {
+    "servers": {
+      "obsidian": {
+        "type": "remote",
+        "url": "http://127.0.0.1:27123/mcp/",
+        "headers": {
+          "Authorization": "Bearer {file:~/.config/obsidian/obsidian-api-key}",
+        },
+      },
+    },
+  },
 }
