@@ -2,10 +2,9 @@ vim.g.snacks_animate = false
 vim.g.ai_cmp = false
 vim.g.markdown_recommended_style = 0 -- Fix markdown indentation settings
 
-local opt = vim.opt
-opt.wrap = true
-opt.syntax = "off"
-opt.foldenable = false
+vim.o.wrap = true
+vim.o.syntax = "off"
+vim.o.foldenable = false
 
 vim.lsp.log.set_level("off")
 vim.o.spell = false
