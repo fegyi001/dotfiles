@@ -11,12 +11,14 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
-    "zed"
+    "zed",
+    "zencoder"
   ],
   "skills": {
     "ai-sdk": {
@@ -278,6 +280,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/apollographql/skills.git",
       "updatedAt": "2026-07-22T12:41:41.248Z"
+    },
+    "safe-refactor": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "installedAt": "2026-12-14T14:23:29.588Z",
+      "skillFolderHash": "49fd11fcfa4fd63ab175380ed8f80b992090e5e4",
+      "skillPath": "skills/safe-refactor/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
+      "updatedAt": "2026-12-14T14:23:29.588Z"
     },
     "scaffold-exercises": {
       "installedAt": "2026-10-12T09:12:58.513Z",
