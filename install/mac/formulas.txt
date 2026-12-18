@@ -43,7 +43,6 @@ dav1d
 devcontainer
 diff-so-fancy
 docker
-dwarfutils
 eza
 fastfetch
 fd
@@ -120,7 +119,6 @@ libdatrie
 libde265
 libdeflate
 libdicom
-libev
 libevent
 libexif
 libffcall
@@ -195,7 +193,6 @@ lzo
 m4
 maven
 mbedtls
-mbedtls@3
 merve
 mise
 mozjpeg
@@ -252,14 +249,12 @@ rav1e
 readline
 reattach-to-user-namespace
 ripgrep
-rpds-py
 rubberband
 ruby
 s2n
 screenresolution
 sdl2-compat
 sdl3
-semgrep
 sesh
 sevenzip
 shared-mime-info
