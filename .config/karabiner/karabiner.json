@@ -519,6 +519,26 @@
                 ]
               }
             ]
+          },
+          {
+            "description": "Shift–Option–N switches to the next input source",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "n",
+                  "modifiers": {
+                    "mandatory": ["shift", "option"]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "spacebar",
+                    "modifiers": ["left_control", "left_option"]
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
