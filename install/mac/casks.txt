@@ -11,6 +11,7 @@ insomnia
 karabiner-elements
 keycastr
 obsidian
+raycast
 rex-app
 signal
 temurin@17
