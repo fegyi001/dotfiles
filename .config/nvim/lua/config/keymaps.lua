@@ -56,7 +56,7 @@ end, {
 })
 
 -- Toggle Zoom
-Snacks.toggle.zoom():map("<C-z>")
+Snacks.toggle.zoom():map("<leader>wz")
 
 keymap.set("n", "<leader>tl", "<cmd>tablast<cr>", { desc = "Last Tab" })
 keymap.set("n", "<leader>to", "<cmd>tabonly<cr>", { desc = "Close Other Tabs" })
