@@ -12,6 +12,12 @@
     },
     "buffer": "15%",
   },
+  "model": "github-copilot/gpt-6.2-sol",
+  "agents": {
+    "build": {
+      "model": "github-copilot/gpt-6.2-sol#medium",
+    },
+  },
   "mcp": {
     "servers": {
       "superlogical": {
