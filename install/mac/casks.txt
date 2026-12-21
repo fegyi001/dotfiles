@@ -14,5 +14,4 @@ obsidian
 rex-app
 signal
 temurin@17
-tinycast
 vacuum
