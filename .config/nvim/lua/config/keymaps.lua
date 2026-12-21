@@ -74,3 +74,32 @@ keymap.set("n", "M", function()
 end, { desc = "Clear multicursors" })
 
 keymap.set("n", "<leader>mp", "<cmd>RenderMarkdown preview<cr>", { desc = "Markdown preview" })
+
+-- Related file navigation keymaps
+require("which-key").add({
+  { "<leader>a", group = "Switch to file" },
+})
+
+keymap.set("n", "<leader>aj", "<cmd>TsOpenTs<CR>", {
+  desc = "Open matching TypeScript source file",
+  noremap = true,
+  silent = true,
+})
+
+keymap.set("n", "<leader>ak", "<cmd>TsOpenHtml<CR>", {
+  desc = "Open matching HTML file",
+  noremap = true,
+  silent = true,
+})
+
+keymap.set("n", "<leader>al", "<cmd>TsOpenScss<CR>", {
+  desc = "Open matching SCSS file",
+  noremap = true,
+  silent = true,
+})
+
+keymap.set("n", "<leader>ah", "<cmd>TsOpenSpec<CR>", {
+  desc = "Open matching spec file",
+  noremap = true,
+  silent = true,
+})
