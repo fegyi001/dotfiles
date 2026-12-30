@@ -9,4 +9,5 @@ vim.o.foldenable = false
 vim.lsp.log.set_level("off")
 vim.o.spell = false
 
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
 -- vim.g.lazyvim_ts_lsp = "tsc"

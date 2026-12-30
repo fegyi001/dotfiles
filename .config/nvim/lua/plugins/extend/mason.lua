@@ -17,6 +17,7 @@ return {
       "docker-compose-language-service",
       "dockerfile-language-server",
       "emmet-language-server",
+      "emmylua_ls",
       "eslint-lsp",
       "hadolint",
       "html-lsp",
